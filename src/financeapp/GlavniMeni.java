@@ -14,7 +14,7 @@ public class GlavniMeni extends JFrame {
 
         setTitle("Glavni meni - " + korisnickoIme);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setSize(720, 420);
+        setSize(900, 420);
         setLocationRelativeTo(null);
         setResizable(false);
 
@@ -31,31 +31,36 @@ public class GlavniMeni extends JFrame {
         header.add(naslov, BorderLayout.NORTH);
         header.add(info, BorderLayout.SOUTH);
 
-        JPanel gridPanel = new JPanel(new GridLayout(2, 3, 15, 15));
+        JPanel gridPanel = new JPanel(new GridLayout(2, 4, 15, 15));
         gridPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
+        JButton btnProfil = new JButton("Licni podaci");
         JButton btnFinance = new JButton("FinanceApp");
         JButton btnSleep = new JButton("Sleep Tracker");
         JButton btnMeal = new JButton("Meal Tracker");
         JButton btnWater = new JButton("Water Tracker");
-        JButton btnProfil = new JButton("Licni podaci");
+        JButton btnTodo = new JButton("To-Do Tracker");
+        JButton btnWorkout = new JButton("Workout Tracker");
         JButton btnOdjava = new JButton("Odjava");
 
         Dimension velikaDugmad = new Dimension(200, 90);
         Font fontDugmad = new Font("Arial", Font.BOLD, 15);
 
-        JButton[] svaDugmad = {btnFinance, btnSleep, btnMeal, btnWater, btnProfil, btnOdjava};
+        JButton[] svaDugmad = {btnProfil, btnFinance, btnSleep, btnMeal, btnWater, btnTodo, btnWorkout, btnOdjava};
         for (JButton b : svaDugmad) {
             b.setPreferredSize(velikaDugmad);
             b.setFont(fontDugmad);
             b.setFocusPainted(false);
         }
 
+        gridPanel.add(btnProfil);
         gridPanel.add(btnFinance);
         gridPanel.add(btnSleep);
         gridPanel.add(btnMeal);
+
         gridPanel.add(btnWater);
-        gridPanel.add(btnProfil);
+        gridPanel.add(btnTodo);
+        gridPanel.add(btnWorkout);
         gridPanel.add(btnOdjava);
 
         root.add(header, BorderLayout.NORTH);
@@ -67,14 +72,74 @@ public class GlavniMeni extends JFrame {
 
         btnFinance.addActionListener(e -> {
             dispose();
-            Main.pokreniFinansije(tema);
+            Main.pokreniFinansije(korisnickoIme, tema);
         });
 
         btnProfil.addActionListener(e -> new LicniPodaci(korisnickoIme, tema).setVisible(true));
 
-        btnSleep.addActionListener(e -> JOptionPane.showMessageDialog(this, "Sleep Tracker - Coming soon"));
-        btnMeal.addActionListener(e -> JOptionPane.showMessageDialog(this, "Meal Tracker - Coming soon"));
-        btnWater.addActionListener(e -> JOptionPane.showMessageDialog(this, "Water Tracker - Coming soon"));
+        btnSleep.addActionListener(e -> {
+            JFrame f = new JFrame("Sleep Tracker - " + korisnickoIme);
+            PanelSpavanja panel = new PanelSpavanja(korisnickoIme, tema);
+
+            f.setContentPane(panel.getGlavniPanel());
+            f.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+            f.pack();
+            f.setSize(900, 520);
+            f.setLocationRelativeTo(null);
+            Prijava.primijeniTemuNaProzor(f, tema);
+
+            f.setVisible(true);
+            dispose();
+        });
+
+        btnWater.addActionListener(e -> {
+            JFrame f = new JFrame("Water Tracker - " + korisnickoIme);
+            PanelVode panel = new PanelVode(korisnickoIme, tema);
+
+            f.setContentPane(panel.getGlavniPanel());
+            f.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+            f.pack();
+            f.setSize(820, 520);
+            f.setLocationRelativeTo(null);
+            Prijava.primijeniTemuNaProzor(f, tema);
+
+            f.setVisible(true);
+            dispose();
+        });
+
+        btnTodo.addActionListener(e -> {
+            JFrame f = new JFrame("To-Do Tracker - " + korisnickoIme);
+            PanelTodo panel = new PanelTodo(korisnickoIme, tema);
+
+            f.setContentPane(panel.getGlavniPanel());
+            f.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+            f.pack();
+            f.setSize(950, 520);
+            f.setLocationRelativeTo(null);
+            Prijava.primijeniTemuNaProzor(f, tema);
+
+            f.setVisible(true);
+            dispose();
+        });
+
+        btnMeal.addActionListener(e -> {
+            JFrame f = new JFrame("Meal Tracker - " + korisnickoIme);
+            PanelObroka panel = new PanelObroka(korisnickoIme, tema);
+
+            f.setContentPane(panel.getGlavniPanel());
+            f.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+            f.pack();
+            f.setSize(900, 520);
+            f.setLocationRelativeTo(null);
+            Prijava.primijeniTemuNaProzor(f, tema);
+
+            f.setVisible(true);
+            dispose();
+        });
+
+        btnWorkout.addActionListener(e ->
+                JOptionPane.showMessageDialog(this, "Workout Tracker - Coming soon")
+        );
 
         btnOdjava.addActionListener(e -> {
             dispose();

@@ -1,11 +1,10 @@
-
 package financeapp;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
+import java.awt.Window;
 import java.util.ArrayList;
 import java.util.Map;
-
 
 public class FinanceTrackerForm {
 
@@ -26,12 +25,20 @@ public class FinanceTrackerForm {
     private JComboBox izborKategorija;
     private JButton dugmeExport;
 
+    private JButton dugmeNazad;
+
+    private final String korisnickoIme;
+    private final String tema;
 
     private String odabraniId = null;
 
     private TransactionManager menadzer;
 
-    public FinanceTrackerForm() {
+
+    public FinanceTrackerForm(String korisnickoIme, String tema) {
+        this.korisnickoIme = korisnickoIme;
+        this.tema = tema;
+
         menadzer = new TransactionManager();
 
         ucitajTabelu();
@@ -86,7 +93,7 @@ public class FinanceTrackerForm {
                 String opis = poljeOpis.getText();
                 String kategorija = (String) izborKategorija.getSelectedItem();
 
-                Transaction t = new Transaction(vrsta, iznos, opis, kategorija,odabraniId);
+                Transaction t = new Transaction(vrsta, iznos, opis, kategorija, odabraniId);
 
                 menadzer.azurirajTransakciju(t);
 
@@ -101,6 +108,7 @@ public class FinanceTrackerForm {
                 JOptionPane.showMessageDialog(null, "Greška pri ažuriranju!");
             }
         });
+
         dugmeBrisanje.addActionListener(e -> {
 
             if (odabraniId == null) {
@@ -121,7 +129,6 @@ public class FinanceTrackerForm {
                     opcije[0]
             );
 
-
             if (odgovor == 0) {
 
                 menadzer.obrisiTransakciju(odabraniId);
@@ -134,11 +141,10 @@ public class FinanceTrackerForm {
                 odabraniId = null;
             }
         });
+
         dugmeExport.addActionListener(e -> {
 
             try {
-
-
                 Map<String, Double> p = menadzer.pripremaZaExport();
 
                 double prihodi = p.get("Prihodi");
@@ -146,7 +152,10 @@ public class FinanceTrackerForm {
                 double stanje = prihodi - rashodi;
 
                 String tekst =
-                        "Ukupni prihod: " + prihodi + "\n" +
+                        "FINANCE TRACKER – IZVJEŠTAJ\n" +
+                                "Korisnik: " + korisnickoIme + "\n" +
+                                "---------------------------\n" +
+                                "Ukupni prihod: " + prihodi + "\n" +
                                 "Ukupni rashod: " + rashodi + "\n" +
                                 "Stanje: " + stanje + "\n\n" +
                                 "Rashodi po kategorijama:\n" +
@@ -157,16 +166,16 @@ public class FinanceTrackerForm {
                                 "Racuni: " + p.get("Racuni") + "\n" +
                                 "Ostalo: " + p.get("Ostalo") + "\n";
 
-
-
                 JFileChooser chooser = new JFileChooser();
-                chooser.setSelectedFile(new java.io.File("izvjestaj.txt"));
+                chooser.setSelectedFile(new java.io.File("izvjestaj.pdf"));
 
                 if (chooser.showSaveDialog(null) == JFileChooser.APPROVE_OPTION) {
-
                     java.io.File file = chooser.getSelectedFile();
-                    java.nio.file.Files.write(file.toPath(), tekst.getBytes());
+                    if (!file.getName().toLowerCase().endsWith(".pdf")) {
+                        file = new java.io.File(file.getParentFile(), file.getName() + ".pdf");
+                    }
 
+                    ExportPdf.snimiTekstUPdf(tekst, file);
                     JOptionPane.showMessageDialog(null, "Uspješno eksportovano!");
                 }
 
@@ -176,6 +185,20 @@ public class FinanceTrackerForm {
 
         });
 
+
+
+        if (dugmeNazad != null) {
+            dugmeNazad.addActionListener(e -> {
+                Window prozor = SwingUtilities.getWindowAncestor(glavniPanel);
+                if (prozor != null) prozor.dispose();
+                new GlavniMeni(korisnickoIme, tema).setVisible(true);
+            });
+        }
+    }
+
+
+    public FinanceTrackerForm() {
+        this("", "Light");
     }
 
     private void ucitajTabelu() {
@@ -187,7 +210,6 @@ public class FinanceTrackerForm {
         model.addColumn("Opis");
         model.addColumn("Kategorija");
         model.addColumn("ID");
-
 
         for (Transaction t : lista) {
             model.addRow(new Object[]{
@@ -218,11 +240,7 @@ public class FinanceTrackerForm {
         labelaSaldo.setText("Saldo: " + saldo);
     }
 
-
     public JPanel getGlavniPanel() {
         return glavniPanel;
     }
 }
-
-
-

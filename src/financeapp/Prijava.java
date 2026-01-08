@@ -34,7 +34,7 @@ public class Prijava extends JFrame {
 
         setTitle("Life Management System - Prijava");
         setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setSize(420, 320);
+        setSize(520, 360);
         setLocationRelativeTo(null);
         setResizable(false);
 
@@ -43,17 +43,36 @@ public class Prijava extends JFrame {
         setContentPane(glavniPanel);
 
         rasporedEkrana.show(glavniPanel, "PRIJAVA");
+        primijeniTemuNaProzor(this, "CRNA");
+    }
+
+    private JPanel wrapperKartica(JPanel unutra) {
+        JPanel outer = new JPanel(new GridBagLayout());
+        outer.setBorder(BorderFactory.createEmptyBorder(18, 18, 18, 18));
+
+        JPanel card = new JPanel(new BorderLayout());
+        card.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(new Color(120, 120, 120), 1, true),
+                BorderFactory.createEmptyBorder(18, 18, 18, 18)
+        ));
+
+        card.add(unutra, BorderLayout.CENTER);
+        outer.add(card);
+        return outer;
     }
 
     private JPanel panelPrijave() {
-        JPanel panel = new JPanel(new GridBagLayout());
+        JPanel sadrzaj = new JPanel(new GridBagLayout());
         GridBagConstraints gbc = kreirajOgranicenja();
 
         JLabel naslov = new JLabel("Prijava");
-        naslov.setFont(naslov.getFont().deriveFont(Font.BOLD, 18f));
+        naslov.setFont(naslov.getFont().deriveFont(Font.BOLD, 22f));
 
-        poljeKorisnickoIme = new JTextField(18);
-        poljeSifra = new JPasswordField(18);
+        JLabel podnaslov = new JLabel("Unesite podatke za pristup");
+        podnaslov.setFont(podnaslov.getFont().deriveFont(Font.PLAIN, 13f));
+
+        poljeKorisnickoIme = new JTextField(20);
+        poljeSifra = new JPasswordField(20);
 
         statusPrijave = new JLabel(" ");
         statusPrijave.setForeground(new Color(160, 0, 0));
@@ -67,14 +86,18 @@ public class Prijava extends JFrame {
         gbc.gridx = 0;
         gbc.gridy = red;
         gbc.gridwidth = 2;
-        panel.add(naslov, gbc);
+        sadrzaj.add(naslov, gbc);
+
+        red++;
+        gbc.gridy = red;
+        sadrzaj.add(podnaslov, gbc);
 
         red++;
         gbc.gridwidth = 1;
-        dodajRed(panel, gbc, red, "Korisničko ime:", poljeKorisnickoIme);
+        dodajRed(sadrzaj, gbc, red, "Korisničko ime", poljeKorisnickoIme);
 
         red++;
-        dodajRed(panel, gbc, red, "Šifra:", poljeSifra);
+        dodajRed(sadrzaj, gbc, red, "Šifra", poljeSifra);
 
         red++;
         JPanel dugmad = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 0));
@@ -85,43 +108,41 @@ public class Prijava extends JFrame {
         gbc.gridx = 0;
         gbc.gridy = red;
         gbc.gridwidth = 2;
-        panel.add(dugmad, gbc);
+        sadrzaj.add(dugmad, gbc);
 
         red++;
-        gbc.gridx = 0;
         gbc.gridy = red;
-        gbc.gridwidth = 2;
-        panel.add(statusPrijave, gbc);
+        sadrzaj.add(statusPrijave, gbc);
+
+        getRootPane().setDefaultButton(dugmePrijava);
 
         dugmePrijava.addActionListener(e -> izvrsiPrijavu());
         dugmeRegistracija.addActionListener(e -> {
             statusPrijave.setText(" ");
             rasporedEkrana.show(glavniPanel, "REGISTRACIJA");
+            primijeniTemuNaProzor(this, "CRNA");
         });
         dugmeIzlaz.addActionListener(e -> System.exit(0));
 
-        return panel;
+        return wrapperKartica(sadrzaj);
     }
 
     private JPanel panelRegistracije() {
-        JPanel panel = new JPanel(new GridBagLayout());
+        JPanel sadrzaj = new JPanel(new GridBagLayout());
         GridBagConstraints gbc = kreirajOgranicenja();
 
         JLabel naslov = new JLabel("Registracija");
-        naslov.setFont(naslov.getFont().deriveFont(Font.BOLD, 18f));
+        naslov.setFont(naslov.getFont().deriveFont(Font.BOLD, 22f));
 
-        poljeNovoKorisnickoIme = new JTextField(18);
-        poljeNovaSifra1 = new JPasswordField(18);
-        poljeNovaSifra2 = new JPasswordField(18);
+        JLabel podnaslov = new JLabel("Kreiraj novi nalog");
+        podnaslov.setFont(podnaslov.getFont().deriveFont(Font.PLAIN, 13f));
+
+        poljeNovoKorisnickoIme = new JTextField(20);
+        poljeNovaSifra1 = new JPasswordField(20);
+        poljeNovaSifra2 = new JPasswordField(20);
 
         izborTeme = new JComboBox<>(new String[]{
-                "CRNA",
-                "PLAVA",
-                "CRVENA",
-                "ZELENA",
-                "ROZA",
-                "SIVA",
-                "BEZ"
+                "CRNA", "PLAVA", "CRVENA", "ZELENA", "ROZA", "SIVA", "BEZ"
         });
 
         statusRegistracije = new JLabel(" ");
@@ -136,20 +157,24 @@ public class Prijava extends JFrame {
         gbc.gridx = 0;
         gbc.gridy = red;
         gbc.gridwidth = 2;
-        panel.add(naslov, gbc);
+        sadrzaj.add(naslov, gbc);
+
+        red++;
+        gbc.gridy = red;
+        sadrzaj.add(podnaslov, gbc);
 
         red++;
         gbc.gridwidth = 1;
-        dodajRed(panel, gbc, red, "Korisničko ime:", poljeNovoKorisnickoIme);
+        dodajRed(sadrzaj, gbc, red, "Korisničko ime", poljeNovoKorisnickoIme);
 
         red++;
-        dodajRed(panel, gbc, red, "Šifra:", poljeNovaSifra1);
+        dodajRed(sadrzaj, gbc, red, "Šifra", poljeNovaSifra1);
 
         red++;
-        dodajRed(panel, gbc, red, "Potvrdi šifru:", poljeNovaSifra2);
+        dodajRed(sadrzaj, gbc, red, "Potvrdi šifru", poljeNovaSifra2);
 
         red++;
-        dodajRed(panel, gbc, red, "Tema:", izborTeme);
+        dodajRed(sadrzaj, gbc, red, "Tema", izborTeme);
 
         red++;
         JPanel dugmad = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 0));
@@ -160,36 +185,40 @@ public class Prijava extends JFrame {
         gbc.gridx = 0;
         gbc.gridy = red;
         gbc.gridwidth = 2;
-        panel.add(dugmad, gbc);
+        sadrzaj.add(dugmad, gbc);
 
         red++;
-        gbc.gridx = 0;
         gbc.gridy = red;
-        gbc.gridwidth = 2;
-        panel.add(statusRegistracije, gbc);
+        sadrzaj.add(statusRegistracije, gbc);
+
+        getRootPane().setDefaultButton(dugmeKreiraj);
+
+        izborTeme.addActionListener(e -> {
+            String t = (String) izborTeme.getSelectedItem();
+            primijeniTemuNaProzor(this, t);
+        });
 
         dugmeKreiraj.addActionListener(e -> izvrsiRegistraciju());
         dugmeNazad.addActionListener(e -> {
             statusRegistracije.setText(" ");
             rasporedEkrana.show(glavniPanel, "PRIJAVA");
+            primijeniTemuNaProzor(this, "CRNA");
         });
         dugmeIzlaz.addActionListener(e -> System.exit(0));
 
-        return panel;
+        return wrapperKartica(sadrzaj);
     }
 
     private GridBagConstraints kreirajOgranicenja() {
         GridBagConstraints gbc = new GridBagConstraints();
-        gbc.insets = new Insets(6, 8, 6, 8);
+        gbc.insets = new Insets(8, 10, 8, 10);
         gbc.fill = GridBagConstraints.HORIZONTAL;
-        gbc.anchor = GridBagConstraints.CENTER;
         return gbc;
     }
 
     private void dodajRed(JPanel panel, GridBagConstraints gbc, int red, String labela, Component polje) {
         gbc.gridx = 0;
         gbc.gridy = red;
-        gbc.gridwidth = 1;
         panel.add(new JLabel(labela), gbc);
         gbc.gridx = 1;
         panel.add(polje, gbc);
@@ -206,12 +235,11 @@ public class Prijava extends JFrame {
 
         Document doc = korisnici.find(eq("username", korisnickoIme)).first();
         if (doc == null) {
-            statusPrijave.setText("Niste registrovani. Kliknite REGISTER.");
+            statusPrijave.setText("Niste registrovani.");
             return;
         }
 
-        String sacuvano = doc.getString("passwordHash");
-        if (sacuvano == null || !provjeriSifru(sifra, sacuvano)) {
+        if (!provjeriSifru(sifra, doc.getString("passwordHash"))) {
             statusPrijave.setText("Pogrešno korisničko ime ili šifra.");
             return;
         }
@@ -228,6 +256,7 @@ public class Prijava extends JFrame {
         String sifra1 = new String(poljeNovaSifra1.getPassword());
         String sifra2 = new String(poljeNovaSifra2.getPassword());
         String tema = (String) izborTeme.getSelectedItem();
+        if (tema == null) tema = "CRNA";
 
         if (korisnickoIme.isEmpty() || sifra1.isEmpty() || sifra2.isEmpty()) {
             statusRegistracije.setText("Popunite sva polja.");
@@ -248,12 +277,7 @@ public class Prijava extends JFrame {
 
         korisnici.insertOne(novi);
 
-        statusRegistracije.setForeground(new Color(0, 120, 0));
-        statusRegistracije.setText("Registracija uspješna. Vratite se na prijavu.");
-
-        poljeNovaSifra1.setText("");
-        poljeNovaSifra2.setText("");
-
+        primijeniTemuNaProzor(this, tema);
         rasporedEkrana.show(glavniPanel, "PRIJAVA");
     }
 
@@ -261,9 +285,7 @@ public class Prijava extends JFrame {
         try {
             byte[] so = new byte[16];
             new SecureRandom().nextBytes(so);
-
             byte[] hash = sha256(so, sifra.getBytes());
-
             return Base64.getEncoder().encodeToString(so) + ":" +
                     Base64.getEncoder().encodeToString(hash);
         } catch (Exception e) {
@@ -273,18 +295,13 @@ public class Prijava extends JFrame {
 
     private boolean provjeriSifru(String unijeta, String sacuvana) {
         try {
-            String[] dijelovi = sacuvana.split(":");
-            if (dijelovi.length != 2) return false;
-
-            byte[] so = Base64.getDecoder().decode(dijelovi[0]);
-            byte[] ocekivano = Base64.getDecoder().decode(dijelovi[1]);
-
-            byte[] stvarno = sha256(so, unijeta.getBytes());
-
-            if (stvarno.length != ocekivano.length) return false;
-            for (int i = 0; i < stvarno.length; i++) {
-                if (stvarno[i] != ocekivano[i]) return false;
-            }
+            String[] d = sacuvana.split(":");
+            if (d.length != 2) return false;
+            byte[] so = Base64.getDecoder().decode(d[0]);
+            byte[] h = Base64.getDecoder().decode(d[1]);
+            byte[] s = sha256(so, unijeta.getBytes());
+            if (s.length != h.length) return false;
+            for (int i = 0; i < s.length; i++) if (s[i] != h[i]) return false;
             return true;
         } catch (Exception e) {
             return false;
@@ -343,8 +360,7 @@ public class Prijava extends JFrame {
         if (tema == null) tema = "CRNA";
 
         switch (tema) {
-
-            case "SVIJETLO_PLAVA":
+            case "PLAVA":
                 return new TemaBoje(
                         new Color(225, 240, 255),
                         new Color(20, 20, 20),
@@ -353,7 +369,6 @@ public class Prijava extends JFrame {
                         Color.WHITE,
                         new Color(20, 20, 20)
                 );
-
             case "CRVENA":
                 return new TemaBoje(
                         new Color(255, 235, 235),
@@ -363,7 +378,6 @@ public class Prijava extends JFrame {
                         Color.WHITE,
                         new Color(20, 20, 20)
                 );
-
             case "ZELENA":
                 return new TemaBoje(
                         new Color(235, 245, 235),
@@ -373,7 +387,6 @@ public class Prijava extends JFrame {
                         Color.WHITE,
                         new Color(20, 40, 20)
                 );
-
             case "ROZA":
                 return new TemaBoje(
                         new Color(255, 235, 245),
@@ -383,7 +396,6 @@ public class Prijava extends JFrame {
                         Color.WHITE,
                         new Color(60, 20, 40)
                 );
-
             case "SIVA":
                 return new TemaBoje(
                         new Color(190, 190, 190),
@@ -393,7 +405,6 @@ public class Prijava extends JFrame {
                         Color.WHITE,
                         Color.BLACK
                 );
-
             case "BEZ":
                 return new TemaBoje(
                         new Color(245, 235, 220),
@@ -403,7 +414,6 @@ public class Prijava extends JFrame {
                         Color.WHITE,
                         new Color(40, 30, 20)
                 );
-
             case "CRNA":
             default:
                 return new TemaBoje(
