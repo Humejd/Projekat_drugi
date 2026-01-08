@@ -1,81 +1,58 @@
                                               Praćenje ličnih finansija
 
-Ovaj projekat je desktop aplikacija napravljena u Javi za praćenje ličnih finansija. 
-Korisniku omogućava unos, pregled, uređivanje i brisanje transakcija, kao i prikaz ukupnih prihoda, rashoda i trenutnog stanja.
+Life Management System
 
-Korišteni alati i tehnologije:
+Life Management System je desktop aplikacija razvijena u programskom jeziku Java koristeći Swing GUI i MongoDB bazu podataka. Aplikacija je namijenjena za praćenje svakodnevnih životnih navika kroz više različitih trackera. Sistem je višekorisnički, a svaki korisnik ima svoje podatke i podešavanja.
 
-Java (Swing GUI)
+Funkcionalnosti
+Prijava i registracija
 
-IntelliJ IDEA
+Registracija korisnika omogućava unos korisničkog imena, sigurne lozinke (hash + salt) i izbor teme aplikacije. Prijava omogućava pristup postojećim korisnicima, a svi podaci su odvojeni po korisniku u bazi.
 
-MongoDB (lokalna baza podataka)
+Glavni meni
 
-MongoDB Java Driver
+Glavni meni sadrži opcije: lični podaci, Finance Tracker, Sleep Tracker, Meal Tracker, Water Tracker, To-Do Tracker, Workout Tracker (placeholder) i odjavu.
 
-Glavne funkcionalnosti
-1. Unos transakcija
+Trackeri
+Finance Tracker
 
-Korisnik može unijeti:
+Omogućava dodavanje, izmjenu i brisanje transakcija, evidenciju prihoda i rashoda, kategorizaciju troškova, automatski izračun ukupnih prihoda, rashoda i salda, te export finansijskog izvještaja u PDF.
 
-vrstu transakcije (Prihod / Rashod),
-iznos,
-opis i
-kategoriju (Hrana, Plata, Računi, Zabava, Prijevoz, Ostalo)
+Sleep Tracker
 
-Transakcija se sprema u MongoDB.
+Omogućava unos datuma i vremena spavanja, automatski izračun trajanja sna, prikaz statistike (najkraći san, najduži san i prosjek). Pri ulasku u tracker prikazuje se notifikacija u zavisnosti od prosječnog sna. Podaci se mogu eksportovati u PDF.
 
-2. Prikaz svih transakcija
+Meal Tracker
 
-Sve transakcije se prikazuju u tabeli.
+Služi za vođenje sedmičnog jelovnika po danima. Unosi su u potpunosti korisnički, mogu se mijenjati i brisati. Statistika i export u PDF bazirani su na stvarnim unosima. Prilikom ulaska u tracker prikazuje se motivaciona poruka.
 
-ID svake transakcije je skriven jer se koristi samo interno.
+Water Tracker
 
+Omogućava unos količine popijene vode po danu u mililitrima. Sistem računa prosječnu dnevnu količinu i pri ulasku prikazuje notifikaciju u zavisnosti od rezultata. Statistika se može eksportovati u PDF.
 
-3. Ažuriranje transakcija
+To-Do Tracker
 
-Klikom na red u tabeli, podaci se učitaju u polja.
+Omogućava evidenciju zadataka sa osnovnim upravljanjem. Pri ulasku u tracker prikazuje se motivaciona poruka.
 
-Nakon uređivanja korisnik klikne Ažuriraj.
+Workout Tracker
 
-Aplikacija mijenja zapis u bazi koristeći njegov ID.
+Workout Tracker je trenutno placeholder. Dostupan je u glavnom meniju, a klik na njega prikazuje poruku da je funkcionalnost u izradi.
 
-4. Brisanje transakcija
-   
-Korisnik odabere transakciju.
+Teme
 
-Prije brisanja prikazuje se prozor za potvrdu.
+Korisnik prilikom registracije bira temu aplikacije koja se primjenjuje na cijeli interfejs. Dostupne su crna, plava, crvena, zelena, roza, siva i neutralna tema.
 
-Nakon potvrde zapis se briše iz baze.
+Tehnologije
 
-5. Prikaz finansijskog pregleda
-Aplikacija automatski izračunava:
-ukupne prihode,
-ukupne rashode,
-trenutni saldo.
+Java, Swing, MongoDB, MongoDB Java Driver, Apache PDFBox i IntelliJ IDEA.
 
-6. Export podataka
-   
-Postoji dugme za export u TXT fajl, koji sadrži:
-listu svih transakcija,
-sumu svih prihoda i rashoda,
-stanje računa,
-raspodjelu po kategorijama.
+Struktura projekta
 
-Fajl se snima u root projekta.
+Projekat je organizovan u logičke cjeline koje obuhvataju korisnički interfejs, poslovnu logiku i modele podataka. Svaki tracker ima svoju logiku, UI i kolekciju u bazi podataka.
 
-Struktura projekta:
+Pokretanje aplikacije
 
-Main.java – pokreće aplikaciju
-
-FinanceTrackerForm.java – GUI logika
-
-Transaction.java – model transakcije
-
-TransactionManager.java – rad s MongoDB-om
-
-MongoDBConnection.java – povezivanje sa bazom
-
+Potrebno je pokrenuti MongoDB, otvoriti projekat u IntelliJ IDEA, provjeriti konekciju u klasi MongoDBConnection i pokrenuti aplikaciju iz klase Prijava.
 
 Pokretanje
 1.	Startati MongoDB server
